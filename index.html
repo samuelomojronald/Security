@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Samuel Omojo Ronald — Security Portfolio</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap');
+
+  :root {
+    --bg:        #0a0f0a;
+    --surface:   #111811;
+    --border:    #1e2d1e;
+    --accent:    #39ff7a;
+    --accent-dim:#1a7a3a;
+    --text:      #d4e8d4;
+    --muted:     #5a7a5a;
+    --warn:      #ffb347;
+    --red:       #ff4d4d;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* ── SCANLINE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 3px,
+      rgba(0,0,0,0.08) 3px,
+      rgba(0,0,0,0.08) 4px
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── LAYOUT ── */
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+  /* ── HEADER ── */
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 48px 0 40px;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .terminal-badge {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(57,255,122,0.07);
+    border: 1px solid var(--accent-dim);
+    padding: 3px 10px;
+    border-radius: 2px;
+    letter-spacing: 0.08em;
+    margin-bottom: 14px;
+    display: inline-block;
+  }
+
+  h1 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: clamp(26px, 5vw, 42px);
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 10px;
+  }
+
+  h1 span { color: var(--accent); }
+
+  .tagline {
+    font-size: 14px;
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    margin-bottom: 24px;
+  }
+
+  .header-links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+  }
+
+  .header-links a {
+    color: var(--accent);
+    text-decoration: none;
+    opacity: 0.8;
+    transition: opacity .15s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .header-links a:hover { opacity: 1; }
+
+  .status-dot {
+    display: inline-block;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 8px var(--accent);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100% { opacity:1; } 50% { opacity:.3; }
+  }
+
+  /* ── SECTION ── */
+  section { padding: 56px 0; border-bottom: 1px solid var(--border); }
+  section:last-of-type { border-bottom: none; }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── PROJECT CARDS ── */
+  .projects { display: grid; gap: 20px; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 28px;
+    transition: border-color .2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity .2s;
+  }
+  .card:hover { border-color: var(--accent-dim); }
+  .card:hover::before { opacity: 1; }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .card-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .card-title .icon {
+    font-size: 16px;
+    opacity: 0.85;
+  }
+
+  .severity {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    padding: 3px 8px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  .sev-high   { background: rgba(255,77,77,.12); color: var(--red); border: 1px solid rgba(255,77,77,.25); }
+  .sev-medium { background: rgba(255,179,71,.1);  color: var(--warn); border: 1px solid rgba(255,179,71,.2); }
+  .sev-low    { background: rgba(57,255,122,.08); color: var(--accent); border: 1px solid var(--accent-dim); }
+
+  .card-desc {
+    font-size: 14px;
+    color: #9ab49a;
+    margin-bottom: 18px;
+    line-height: 1.65;
+  }
+
+  /* Tech pills */
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .pill {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    padding: 3px 9px;
+    border-radius: 2px;
+  }
+
+  /* Features list */
+  .features {
+    list-style: none;
+    display: grid;
+    gap: 5px;
+  }
+  .features li {
+    font-size: 13px;
+    color: #7a9a7a;
+    padding-left: 20px;
+    position: relative;
+  }
+  .features li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 11px;
+    top: 2px;
+  }
+
+  /* ── SKILLS GRID ── */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+
+  .skill-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px;
+  }
+  .skill-block-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+  }
+  .skill-list { list-style: none; display: grid; gap: 6px; }
+  .skill-list li {
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .skill-list li::before {
+    content: '';
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--accent-dim);
+    flex-shrink: 0;
+  }
+
+  /* ── ABOUT ── */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  @media(max-width:600px) { .about-grid { grid-template-columns: 1fr; } }
+
+  .about-text { font-size: 14px; color: #7a9a7a; line-height: 1.75; }
+  .about-text p + p { margin-top: 14px; }
+
+  .cert-list { list-style: none; display: grid; gap: 10px; }
+  .cert-list li {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .cert-list li span { color: var(--accent); }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 32px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-mono {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .footer-mono a { color: var(--accent); text-decoration: none; }
+
+  /* ── README BLOCK ── */
+  .readme {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .readme-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(255,255,255,0.02);
+  }
+  .readme-dot { width:10px;height:10px;border-radius:50%; }
+  .readme-bar .d1{background:#ff5f57;} .d2{background:#febc2e;} .d3{background:#28c840;}
+  .readme-filename { font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--muted); margin-left:8px; }
+  .readme-body { padding: 24px 28px; font-family:'IBM Plex Mono',monospace; font-size:13px; color:#7a9a7a; line-height:1.8; }
+  .readme-body .c-green { color:var(--accent); }
+  .readme-body .c-muted { color:var(--muted); }
+  .readme-body .c-white { color:#fff; }
+  .readme-body .c-warn  { color:var(--warn); }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:640px) {
+    .header-top { flex-direction: column; }
+    .card-header { flex-direction: column; }
+    section { padding: 40px 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-top">
+      <div>
+        <div class="terminal-badge">⬡ SECURITY PORTFOLIO</div>
+        <h1>Samuel<br><span>Omojo Ronald</span></h1>
+        <p class="tagline">// Data & Operations Analyst → Cybersecurity Practitioner</p>
+        <div class="header-links">
+          <a href="https://samuelomojronald.github.io" target="_blank">⇗ Portfolio</a>
+          <a href="https://www.linkedin.com/in/ronald-omojo-samuel" target="_blank">⇗ LinkedIn</a>
+          <a href="mailto:ronaldsamuel492@gmail.com">✉ ronaldsamuel492@gmail.com</a>
+          <a href="#"><span class="status-dot"></span> Available for roles</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- README BLOCK -->
+  <section>
+    <div class="section-label">PROFILE</div>
+    <div class="readme">
+      <div class="readme-bar">
+        <div class="readme-dot d1"></div>
+        <div class="readme-dot d2"></div>
+        <div class="readme-dot d3"></div>
+        <span class="readme-filename">README.md</span>
+      </div>
+      <div class="readme-body">
+        <p><span class="c-green">##</span> <span class="c-white">Who I Am</span></p>
+        <br>
+        <p>B.Sc. Computer Science graduate (Babcock University, 2024) pivoting from data operations</p>
+        <p>into security. My background in SQL, data pipelines, and KPI reporting gives me strong</p>
+        <p>instincts for log analysis, anomaly detection, and evidence-based reporting — skills that</p>
+        <p>translate directly into security operations and vulnerability management.</p>
+        <br>
+        <p><span class="c-green">##</span> <span class="c-white">What This Repo Contains</span></p>
+        <br>
+        <p><span class="c-warn">→</span> <span class="c-white">Network Security Projects</span> — traffic analysis, firewall auditing, VLAN design</p>
+        <p><span class="c-warn">→</span> <span class="c-white">Python Security Tools</span> — port scanners, log parsers, password auditors</p>
+        <p><span class="c-warn">→</span> <span class="c-white">Vulnerability Assessment</span> — recon workflows, CVE triaging, remediation reports</p>
+        <br>
+        <p><span class="c-muted">Certifications: CompTIA A+ (Core 1 & 2) · Oracle 12c · Java SE8 OCA/OCP · CSCU</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NETWORK SECURITY PROJECTS -->
+  <section>
+    <div class="section-label">NETWORK SECURITY PROJECTS</div>
+    <div class="projects">
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="icon">🛡</span> NetSentry — Network Traffic Analyser</div>
+          <span class="severity sev-high">HIGH IMPACT</span>
+        </div>
+        <p class="card-desc">A packet-capture analysis toolkit built around Scapy and Wireshark automation scripts. Designed to detect anomalous traffic patterns — port scans, ARP spoofing attempts, and unusual protocol distributions — across enterprise-scale PCAP files. Outputs structured CSV reports suitable for SIEM ingestion.</p>
+        <div class="pills">
+          <span class="pill">Python 3.11</span>
+          <span class="pill">Scapy</span>
+          <span class="pill">Wireshark/tshark</span>
+          <span class="pill">pandas</span>
+          <span class="pill">matplotlib</span>
+        </div>
+        <ul class="features">
+          <li>Real-time packet sniffing with protocol breakdown (TCP/UDP/ICMP/ARP)</li>
+          <li>Automated detection of SYN flood patterns and ARP poisoning indicators</li>
+          <li>PCAP batch processor — analyses multiple capture files and merges stats</li>
+          <li>Dashboard export: per-IP conversation logs with geolocation annotation</li>
+          <li>Baseline deviation alerts configurable via YAML thresholds</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="icon">🔥</span> FirewallMapper — Rule Audit Framework</div>
+          <span class="severity sev-medium">MEDIUM IMPACT</span>
+        </div>
+        <p class="card-desc">A Python-based firewall rule parser and auditor supporting iptables, UFW, and exported Cisco ACL configs. Identifies shadow rules, overly permissive ANY-ANY entries, duplicate rules, and generates a compliance gap report against CIS Benchmark Level 1 controls.</p>
+        <div class="pills">
+          <span class="pill">Python</span>
+          <span class="pill">iptables</span>
+          <span class="pill">Cisco ACL</span>
+          <span class="pill">UFW</span>
+          <span class="pill">CIS Benchmarks</span>
+        </div>
+        <ul class="features">
+          <li>Parser supports iptables-save output, UFW status verbose, and Cisco IOS ACL exports</li>
+          <li>Flags ANY/ANY and 0.0.0.0/0 inbound rules with severity tagging</li>
+          <li>Shadow rule detection — identifies rules made redundant by earlier entries</li>
+          <li>Outputs HTML compliance report with rule-by-rule remediation guidance</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="icon">🏗</span> SecureVLAN — Segmented Network Lab</div>
+          <span class="severity sev-low">DESIGN PROJECT</span>
+        </div>
+        <p class="card-desc">A documented network segmentation design and simulation project using Cisco Packet Tracer. Models a three-tier architecture (DMZ / internal / management VLANs) for a mid-sized logistics organisation — reflecting hands-on exposure from the Cowa Mile 2 Bonded Terminal environment.</p>
+        <div class="pills">
+          <span class="pill">Cisco Packet Tracer</span>
+          <span class="pill">VLANs</span>
+          <span class="pill">ACLs</span>
+          <span class="pill">802.1Q</span>
+          <span class="pill">DMZ design</span>
+        </div>
+        <ul class="features">
+          <li>Three-tier segmented topology: DMZ, corporate LAN, and OT/operations VLAN</li>
+          <li>Inter-VLAN routing controlled by Layer 3 ACLs with deny-by-default posture</li>
+          <li>Includes a written threat model identifying assets, attack paths, and mitigations</li>
+          <li>Simulated penetration test walkthrough with findings documented in Markdown</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PYTHON SECURITY TOOLS -->
+  <section>
+    <div class="section-label">PYTHON SECURITY TOOLS</div>
+    <div class="projects">
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="icon">🔍</span> PyProbe — Modular Port Scanner</div>
+          <span class="severity sev-high">TOOL</span>
+        </div>
+        <p class="card-desc">A fast, multithreaded TCP/UDP port scanner written from scratch in Python. Supports stealth SYN scanning via raw sockets (root), service banner grabbing, and OS fingerprinting heuristics. Outputs structured JSON for downstream pipeline use.</p>
+        <div class="pills">
+          <span class="pill">Python</span>
+          <span class="pill">socket</span>
+          <span class="pill">threading</span>
+          <span class="pill">raw sockets</span>
+          <span class="pill">JSON</span>
+        </div>
+        <ul class="features">
+          <li>Configurable thread pool (1–500 workers) with rate-limiting and timeout controls</li>
+          <li>Banner grabbing for SSH, HTTP, FTP, SMTP, and common database ports</li>
+          <li>JSON output schema compatible with Nmap XML for easy toolchain integration</li>
+          <li>CIDR range support — scan entire subnets with automatic host enumeration</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="icon">📋</span> LogHound — Security Log Parser & Alerter</div>
+          <span class="severity sev-high">TOOL</span>
+        </div>
+        <p class="card-desc">A log analysis engine that processes auth.log, syslog, Apache access logs, and Windows Event logs. Detects brute-force patterns, privilege escalation indicators, and off-hours access anomalies. Sends structured alerts via webhook (Slack/Teams) or email.</p>
+        <div class="pills">
+          <span class="pill">Python</span>
+          <span class="pill">regex</span>
+          <span class="pill">pandas</span>
+          <span class="pill">SQLite</span>
+          <span class="pill">Slack API</span>
+        </div>
+        <ul class="features">
+          <li>Rule engine with configurable thresholds: X failed logins in Y seconds → alert</li>
+          <li>Correlation across log sources — links SSH failure with subsequent sudo escalation</li>
+          <li>Historical baseline mode: flags users deviating from their typical access patterns</li>
+          <li>Stores parsed events in local SQLite for trend querying and dashboard export</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="icon">🔑</span> PassAudit — Password Policy Checker</div>
+          <span class="severity sev-medium">TOOL</span>
+        </div>
+        <p class="card-desc">A credential hygiene auditor that checks password hashes (or plaintext samples in controlled environments) against known breach databases via HIBP API, evaluates entropy, and flags policy violations. Designed for internal IT audits.</p>
+        <div class="pills">
+          <span class="pill">Python</span>
+          <span class="pill">hashlib</span>
+          <span class="pill">HIBP API</span>
+          <span class="pill">zxcvbn</span>
+          <span class="pill">argparse</span>
+        </div>
+        <ul class="features">
+          <li>k-Anonymity HIBP integration — hashes never leave the machine in full</li>
+          <li>Entropy scoring with zxcvbn and per-password strength classification</li>
+          <li>Policy rule engine: minimum length, complexity, age, and reuse checks</li>
+          <li>Outputs per-user compliance report in CSV and HTML formats</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="icon">🕸</span> WebRecon — Passive Recon Automator</div>
+          <span class="severity sev-medium">TOOL</span>
+        </div>
+        <p class="card-desc">Automates the passive reconnaissance phase of a web application assessment: subdomain enumeration, DNS record harvesting, header analysis, and technology fingerprinting — all without sending a single active probe to the target.</p>
+        <div class="pills">
+          <span class="pill">Python</span>
+          <span class="pill">requests</span>
+          <span class="pill">dnspython</span>
+          <span class="pill">Shodan API</span>
+          <span class="pill">BeautifulSoup</span>
+        </div>
+        <ul class="features">
+          <li>Subdomain discovery via certificate transparency logs (crt.sh) and DNS brute-force wordlists</li>
+          <li>HTTP header analyser: HSTS, CSP, X-Frame-Options, and server version leakage detection</li>
+          <li>Technology stack fingerprinting using Wappalyzer signature database</li>
+          <li>Shodan integration for exposed port and banner data on discovered IPs</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- VULNERABILITY ASSESSMENT PROJECTS -->
+  <section>
+    <div class="section-label">VULNERABILITY ASSESSMENT PROJECTS</div>
+    <div class="projects">
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="icon">🎯</span> VulnLab-01 — Home Lab Full Assessment</div>
+          <span class="severity sev-high">ASSESSMENT</span>
+        </div>
+        <p class="card-desc">An end-to-end vulnerability assessment of a deliberately vulnerable lab environment (Metasploitable 2 + DVWA). Documents the full engagement lifecycle: scoping, recon, scanning, exploitation, post-exploitation, and a professional remediation report written to executive and technical audiences.</p>
+        <div class="pills">
+          <span class="pill">Nmap</span>
+          <span class="pill">OpenVAS</span>
+          <span class="pill">Metasploit</span>
+          <span class="pill">DVWA</span>
+          <span class="pill">Kali Linux</span>
+        </div>
+        <ul class="features">
+          <li>Scoping document, rules of engagement, and assessment methodology (PTES-aligned)</li>
+          <li>Full Nmap service scan + OpenVAS authenticated scan with finding correlation</li>
+          <li>Exploited CVE-2004-2687 (distcc) and documented privilege escalation path</li>
+          <li>Executive summary + technical findings report (CVSS-scored, with remediation steps)</li>
+          <li>All artefacts stored in structured, reproducible Git repo with lab setup guide</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="icon">🌐</span> WebVuln-Audit — OWASP Top 10 Walkthrough</div>
+          <span class="severity sev-high">ASSESSMENT</span>
+        </div>
+        <p class="card-desc">A structured walkthrough of all OWASP Top 10 (2021) categories using DVWA and WebGoat as targets. Each category has a dedicated folder: proof-of-concept exploit, remediation patch (where applicable), and a one-page finding write-up in standard pentest report format.</p>
+        <div class="pills">
+          <span class="pill">Burp Suite</span>
+          <span class="pill">DVWA</span>
+          <span class="pill">WebGoat</span>
+          <span class="pill">SQLMap</span>
+          <span class="pill">OWASP ZAP</span>
+        </div>
+        <ul class="features">
+          <li>A01 Broken Access Control — IDOR and forced browsing demonstrations</li>
+          <li>A03 SQL Injection — manual and SQLMap-assisted exploitation with WAF bypass notes</li>
+          <li>A07 XSS — stored, reflected, and DOM-based variants with CSP bypass examples</li>
+          <li>Each finding includes risk rating, business impact, and developer-ready fix guidance</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="icon">🗄</span> DBSecAudit — Oracle & SQL Security Review</div>
+          <span class="severity sev-medium">ASSESSMENT</span>
+        </div>
+        <p class="card-desc">A database security configuration review framework for Oracle 12c and MySQL, directly leveraging existing Oracle DBA certification knowledge. Checks privilege assignment, audit logging, default accounts, and encryption posture against CIS Oracle Database Benchmark controls.</p>
+        <div class="pills">
+          <span class="pill">Oracle 12c</span>
+          <span class="pill">SQL</span>
+          <span class="pill">CIS Benchmark</span>
+          <span class="pill">Python</span>
+          <span class="pill">JDBC</span>
+        </div>
+        <ul class="features">
+          <li>Automated privilege audit: detects accounts with DBA role, PUBLIC grants, and direct object grants</li>
+          <li>Default account checker — flags known Oracle default accounts still enabled</li>
+          <li>Audit trail configuration review against GDPR and ISO 27001 logging requirements</li>
+          <li>Python script generates CIS-benchmark-aligned compliance scorecard in HTML</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title"><span class="icon">📊</span> CVE-Tracker — Vulnerability Intelligence Dashboard</div>
+          <span class="severity sev-low">TOOL + ASSESSMENT</span>
+        </div>
+        <p class="card-desc">A Power BI + Python hybrid project that pulls CVE data from NVD via API, enriches it with EPSS exploit probability scores, and renders a live priority dashboard. Bridges data analytics background with vulnerability management workflows.</p>
+        <div class="pills">
+          <span class="pill">Python</span>
+          <span class="pill">NVD API</span>
+          <span class="pill">EPSS</span>
+          <span class="pill">Power BI</span>
+          <span class="pill">pandas</span>
+        </div>
+        <ul class="features">
+          <li>Automated daily pull from NVD CVE API filtered by configurable technology stack</li>
+          <li>EPSS enrichment — overlays exploit probability score alongside CVSS severity</li>
+          <li>Power BI dashboard: severity distribution, trending CVEs, and patching SLA tracker</li>
+          <li>Alert pipeline: high-EPSS new CVEs trigger Slack notification within 24 hours of NVD publication</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section>
+    <div class="section-label">SKILLS & TOOLS</div>
+    <div class="skills-grid">
+      <div class="skill-block">
+        <div class="skill-block-title">NETWORK SECURITY</div>
+        <ul class="skill-list">
+          <li>Wireshark / tshark</li>
+          <li>Nmap / Masscan</li>
+          <li>iptables / UFW</li>
+          <li>TCP/IP fundamentals</li>
+          <li>VLAN segmentation</li>
+        </ul>
+      </div>
+      <div class="skill-block">
+        <div class="skill-block-title">PYTHON TOOLING</div>
+        <ul class="skill-list">
+          <li>Scapy</li>
+          <li>requests / dnspython</li>
+          <li>pandas / regex</li>
+          <li>argparse / logging</li>
+          <li>SQLite / JSON</li>
+        </ul>
+      </div>
+      <div class="skill-block">
+        <div class="skill-block-title">VULN ASSESSMENT</div>
+        <ul class="skill-list">
+          <li>Burp Suite</li>
+          <li>OpenVAS / Nessus</li>
+          <li>Metasploit Framework</li>
+          <li>OWASP ZAP</li>
+          <li>CVSS / EPSS scoring</li>
+        </ul>
+      </div>
+      <div class="skill-block">
+        <div class="skill-block-title">DATA & REPORTING</div>
+        <ul class="skill-list">
+          <li>Power BI dashboards</li>
+          <li>SQL / Oracle 12c</li>
+          <li>Excel (Advanced)</li>
+          <li>Report writing</li>
+          <li>KPI frameworks</li>
+        </ul>
+      </div>
+      <div class="skill-block">
+        <div class="skill-block-title">CERTIFICATIONS</div>
+        <ul class="skill-list">
+          <li>CompTIA A+ (Core 1 & 2)</li>
+          <li>Oracle 12c Admin</li>
+          <li>Java SE8 OCA / OCP</li>
+          <li>CSCU</li>
+        </ul>
+      </div>
+      <div class="skill-block">
+        <div class="skill-block-title">PLATFORMS</div>
+        <ul class="skill-list">
+          <li>Kali Linux</li>
+          <li>Ubuntu / Debian</li>
+          <li>Windows Server</li>
+          <li>Cisco Packet Tracer</li>
+          <li>Git / GitHub</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section>
+    <div class="section-label">BACKGROUND</div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>My path into security runs through data. Two years building analytics pipelines, operations dashboards, and performance monitoring systems — first at the Federal Ministry of Budget & Economic Planning, then in logistics at Cowa Mile 2 Bonded Terminal — taught me to read large datasets for anomalies and structure evidence for executive audiences.</p>
+        <p>That is exactly what security operations demands. I am now applying those skills to network traffic analysis, vulnerability triaging, and security reporting, while building the hands-on technical depth through lab work and open-source tooling.</p>
+        <p>Based in Lagos. Open to remote and hybrid roles in SOC analysis, vulnerability management, or security engineering.</p>
+      </div>
+      <ul class="cert-list">
+        <li><span>✓</span> CompTIA A+ Core 1</li>
+        <li><span>✓</span> CompTIA A+ Core 2</li>
+        <li><span>✓</span> Certified Secure Computer User (CSCU)</li>
+        <li><span>✓</span> Oracle 12c Fundamentals</li>
+        <li><span>✓</span> Oracle 12c Administrator</li>
+        <li><span>✓</span> Java SE8 OCA</li>
+        <li><span>✓</span> Java SE8 OCP</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <span class="footer-mono">Samuel Omojo Ronald · Lagos, Nigeria</span>
+    <span class="footer-mono">
+      <a href="mailto:ronaldsamuel492@gmail.com">ronaldsamuel492@gmail.com</a>
+      &nbsp;·&nbsp;
+      <a href="https://samuelomojronald.github.io">samuelomojronald.github.io</a>
+    </span>
+  </footer>
+
+</div>
+</body>
+</html>
